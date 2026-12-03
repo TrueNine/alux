@@ -15,7 +15,6 @@ type McpConfiguration = {
 const platformManifests = [
   { platform: 'Claude Code', manifest: '.claude-plugin/plugin.json', type: 'stdio', relativeToManifest: false },
   { platform: 'Codex', manifest: '.codex-plugin/plugin.json', type: undefined, relativeToManifest: false },
-  { platform: 'OpenCode', manifest: '.opencode-plugin/plugin.json', type: 'local', relativeToManifest: false },
   { platform: 'ZCode', manifest: '.zcode-plugin/plugin.json', type: 'stdio', relativeToManifest: false },
   { platform: 'Grok Build', manifest: '.grok-plugin/plugin.json', type: 'stdio', relativeToManifest: false },
   { platform: 'CodeBuddy Code', manifest: '.codebuddy-plugin/plugin.json', type: 'stdio', relativeToManifest: false },
@@ -35,10 +34,8 @@ describe('shared CodeGraph MCP configuration', () => {
 
     expect(server, `${manifest} must expose codegraph`).toBeDefined();
     if (type) expect(server?.type).toBe(type);
-    expect(server?.command).toEqual(manifest === '.opencode-plugin/plugin.json' ? ['codegraph', 'serve', '--mcp'] : 'codegraph');
-    if (manifest !== '.opencode-plugin/plugin.json') {
-      expect(server?.args).toEqual(['serve', '--mcp']);
-    }
+    expect(server?.command).toEqual('codegraph');
+    expect(server?.args).toEqual(['serve', '--mcp']);
   });
 
   test('Kimi Code embeds CodeGraph inline in its manifest, synchronized with the canonical catalog', async () => {

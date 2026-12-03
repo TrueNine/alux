@@ -64,15 +64,12 @@ describe('OpenCode plugin', () => {
     }
   });
 
-  test('provides the shared CodeGraph MCP server', async () => {
+  test('ships no MCP server catalog entry for OpenCode', async () => {
     const manifest = JSON.parse(await readFile(manifestPath, 'utf8')) as OpenCodePluginManifest;
     const configuration = JSON.parse(await readFile(resolve(repositoryRoot, manifest.mcpServers), 'utf8')) as {
       mcp?: { servers?: Record<string, { type?: string; command?: string[] }> };
     };
-    expect(configuration.mcp?.servers?.codegraph).toMatchObject({
-      type: 'local',
-      command: ['codegraph', 'serve', '--mcp'],
-    });
+    expect(configuration.mcp?.servers).toEqual({});
   });
 
   test('declares the single-plugin Marketplace catalog', async () => {
@@ -190,7 +187,7 @@ describe('OpenCode plugin', () => {
       },
     });
 
-    expect(mcpServers).toEqual(['codegraph']);
+    expect(mcpServers).toEqual([]);
     expect(skills).toEqual((await readdir(resolve(repositoryRoot, 'skills/opencode-skills'))).filter((name) => name !== '.gitkeep').sort((left, right) => left.localeCompare(right)));
     expect(before).toHaveLength(1);
     expect(after).toHaveLength(1);
@@ -226,12 +223,7 @@ describe('OpenCode plugin', () => {
   });
 
   test('loads the packaged V2 MCP servers and skills without the host runtime', () => {
-    expect(loadMcpServers(repositoryRoot).codegraph).toEqual({
-      type: 'local',
-      command: ['codegraph', 'serve', '--mcp'],
-      disabled: false,
-      codemode: false,
-    });
+    expect(loadMcpServers(repositoryRoot)).toEqual({});
     expect(loadMcpServers(repositoryRoot, 'missing.json')).toEqual({});
 
     const skills = loadSkillDefinitions(repositoryRoot);

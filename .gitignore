@@ -186,3 +186,5 @@ build-cache/
 ### stryker mutation testing
 .stryker-tmp/
 reports/
+/.magpie-plugin/alux.middleware.js
+/.magpie-plugin/alux.middleware.d.ts

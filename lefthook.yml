@@ -11,3 +11,5 @@ pre-commit:
       run: bun scripts/pre-commit/lint.ts
     typescript:
       run: bun scripts/pre-commit/typescript.ts
+    magpie-middleware:
+      run: bun scripts/pre-commit/magpie-middleware.ts

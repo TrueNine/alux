@@ -17,6 +17,7 @@
   <img alt="Qoder" src="https://img.shields.io/badge/Qoder-6B4FBB?style=flat-square"/>
   <img alt="Kimi Code" src="https://img.shields.io/badge/Kimi%20Code-000000?style=flat-square"/>
   <img alt="Pi" src="https://img.shields.io/badge/Pi-8C5CF5?style=flat-square"/>
+  <a href="#magpie"><img alt="Magpie" src="https://img.shields.io/badge/Magpie-7C3AED?style=flat-square"/></a>
 </p>
 
 <p align="center">
@@ -29,6 +30,14 @@
 </p>
 
 ## Installation Plugin or Update Plugin
+
+### Magpie
+
+Install ALUX from Magpie's plugin catalog with `magpie plugin add github:TrueNine/alux`. ALUX exposes its existing MCP and skill integrations through the package's `./server` export and adds request middleware through `magpie.middleware`.
+
+Instruction injection is disabled by default. Configure `magpie.options.inject_instructions` to enable it, and use `models` or `agents` to limit where the middleware applies.
+
+The root `package.json` is used for discovery and points to the compiled middleware in `.magpie-plugin/`. The TypeScript source lives there too; rebuild it with `bun run build:magpie-middleware`.
 
 ### GitHub Copilot
 
@@ -147,7 +156,7 @@ git clone https://github.com/TrueNine/alux.git
 
 Config changes apply without restarting OpenCode. If the plugin does not appear, run `opencode plugin list` and confirm the installed OpenCode is V2.
 
-After it loads, Alux contributes the skills under `skills/opencode-skills`, registers the CodeGraph MCP server from `mcps/.mcp.opencode.json` (`codegraph serve --mcp`), rewrites shell commands before execution, replaces verbose shell output with the shared RTK summary, and replays safe read-only commands through `rtk proxy` when the summary does not already replace the result. Install CodeGraph and ensure `codegraph` is on `PATH` before relying on that MCP server. Derived instruction files are synchronized when the plugin loads and again when a session is created.
+After it loads, Alux contributes the skills under `skills/opencode-skills`, rewrites shell commands before execution, replaces verbose shell output with the shared RTK summary, and replays safe read-only commands through `rtk proxy` when the summary does not already replace the result. OpenCode gets no MCP server from Alux: `mcps/.mcp.opencode.json` ships an empty catalog. Derived instruction files are synchronized when the plugin loads and again when a session is created.
 
 Opening this repository itself also loads `.opencode/plugins/alux`. That discovery path is only for working inside the Alux checkout. Other projects do not see it unless they install the plugin as shown above.
 
@@ -292,7 +301,7 @@ Pi's model-invoked Bash and PowerShell tools use Alux's command preprocessing an
 
 ## MCP servers
 
-Every Alux plugin ships the CodeGraph MCP server, which runs `codegraph serve --mcp` and indexes the current workspace. Platform catalogs live under `mcps/` (`.mcp.claude.json`, `.mcp.codex.json`, `.mcp.opencode.json`, `.mcp.zcode.json`, `.mcp.grok.json`, `.mcp.codebuddy.json`, `.mcp.copilot.json`, `.mcp.qoder.json`, and `.mcp.kimi.json`); the Cursor plugin auto-discovers the root `mcp.json`. The Kimi Code plugin embeds its catalog copy directly in the manifest, as Kimi Code plugin manifests declare `mcpServers` inline. The Cline plugin declares the `mcp` capability and registers the same server programmatically through `api.registerMcpServer` during setup, staying fail-open on hosts without MCP registration support. Install CodeGraph and ensure `codegraph` is on `PATH` before enabling the plugin.
+Every Alux plugin ships the CodeGraph MCP server, which runs `codegraph serve --mcp` and indexes the current workspace. Platform catalogs live under `mcps/` (`.mcp.claude.json`, `.mcp.codex.json`, `.mcp.zcode.json`, `.mcp.grok.json`, `.mcp.codebuddy.json`, `.mcp.copilot.json`, `.mcp.qoder.json`, and `.mcp.kimi.json`); OpenCode's `.mcp.opencode.json` ships empty, so no MCP server is registered there. The Cursor plugin auto-discovers the root `mcp.json`. The Kimi Code plugin embeds its catalog copy directly in the manifest, as Kimi Code plugin manifests declare `mcpServers` inline. The Cline plugin declares the `mcp` capability and registers the same server programmatically through `api.registerMcpServer` during setup, staying fail-open on hosts without MCP registration support. Install CodeGraph and ensure `codegraph` is on `PATH` before enabling the plugin.
 
 ## RTK hooks
 

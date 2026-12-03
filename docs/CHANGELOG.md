@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning 2.0.0](https://semver.org/spec/
 
 ## Unreleased
 
+## 0.0.29 - 2026-12-03
+
+- 新增 Magpie 插件支持：可通过仓库的 `magpie-plugin` topic 发现插件，并从 GitHub 安装。TypeScript 中间件支持按模型和代理筛选，默认不注入指令。
+- OpenCode 插件不再默认注册 CodeGraph MCP，其他平台的默认配置不受影响。
+
 ## 0.0.28 - 2026-11-25
 
 - 新增 Pi Coding Agent 1.6.0 插件支持，提供原生包安装、共享技能与路径规则、CodeGraph MCP 注册，以及 Bash 和 PowerShell 的 RTK 改写与输出压缩。

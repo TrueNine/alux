@@ -1,7 +1,7 @@
 {
   "name": "alux",
   "description": "Shared skills and custom agents for GitHub Copilot CLI",
-  "version": "0.0.28",
+  "version": "0.0.29",
   "author": {
     "name": "TrueNine",
     "email": "truenine304520@gmail.com",
