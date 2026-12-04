@@ -188,3 +188,8 @@ build-cache/
 reports/
 /.magpie-plugin/alux.middleware.js
 /.magpie-plugin/alux.middleware.d.ts
+
+### generated agent-end mirrors (each end regenerates these; do not sync)
+CLAUDE.md
+GEMINI.md
+CODEBUDDY.md
