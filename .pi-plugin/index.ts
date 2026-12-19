@@ -48,8 +48,11 @@ function compactShellResult(event: ToolResultEvent) {
 
 export default function alux(pi: ExtensionAPI): void {
   try {
-    const { command, args } = mcp.mcpServers.codegraph;
-    pi.registerMcpServer('codegraph', { command, args });
+    const servers = (mcp as { mcpServers?: Record<string, { command?: string; args?: string[] }> }).mcpServers ?? {};
+    for (const [name, server] of Object.entries(servers)) {
+      if (!server?.command) continue;
+      pi.registerMcpServer(name, { command: server.command, args: server.args ?? [] });
+    }
   } catch {
     // MCP registration is optional for the rest of the extension.
   }

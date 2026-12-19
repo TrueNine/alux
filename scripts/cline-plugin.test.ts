@@ -3,7 +3,7 @@ import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, test } from 'vitest';
-import { codegraphMcpServer, compactAfterToolOutput, isShellTool, rewriteBeforeToolInput } from '../.cline-plugin/adapter';
+import { compactAfterToolOutput, isShellTool, rewriteBeforeToolInput } from '../.cline-plugin/adapter';
 
 const repositoryRoot = fileURLToPath(new URL('../', import.meta.url));
 
@@ -41,14 +41,7 @@ describe('Cline plugin', () => {
     expect(plugin.hooks?.afterTool).toBeTypeOf('function');
   });
 
-  test('describes the shared CodeGraph MCP server', () => {
-    expect(codegraphMcpServer()).toEqual({
-      name: 'codegraph',
-      transport: { type: 'stdio', command: 'codegraph', args: ['serve', '--mcp'] },
-    });
-  });
-
-  test('registers the shared CodeGraph MCP server during setup', async () => {
+  test('does not register an MCP server from the empty placeholder', async () => {
     const plugin = (await import('../.cline-plugin/index')).default as {
       setup?: (api: { registerMcpServer?: (server: unknown) => void }, ctx: { workspaceInfo?: { rootPath?: string } }) => void;
     };
@@ -56,7 +49,7 @@ describe('Cline plugin', () => {
     try {
       const registered: unknown[] = [];
       plugin.setup?.({ registerMcpServer: (server) => registered.push(server) }, { workspaceInfo: { rootPath: workspace } });
-      expect(registered).toEqual([codegraphMcpServer()]);
+      expect(registered).toEqual([]);
     } finally {
       await rm(workspace, { recursive: true, force: true });
     }

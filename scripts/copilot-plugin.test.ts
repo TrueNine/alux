@@ -33,16 +33,12 @@ describe('GitHub Copilot CLI plugin', () => {
     expect((await stat(resolve(pluginRoot, manifest.mcpServers))).isFile()).toBe(true);
   });
 
-  test('provides the shared CodeGraph MCP server', async () => {
+  test('ships an empty MCP placeholder', async () => {
     const manifest = JSON.parse(await readFile(manifestPath, 'utf8')) as CopilotPluginManifest;
     const configuration = JSON.parse(await readFile(resolve(pluginRoot, manifest.mcpServers), 'utf8')) as {
       mcpServers?: Record<string, { type?: string; command?: string; args?: string[] }>;
     };
-    expect(configuration.mcpServers?.codegraph).toMatchObject({
-      type: 'local',
-      command: 'codegraph',
-      args: ['serve', '--mcp'],
-    });
+    expect(configuration.mcpServers).toEqual({});
   });
 
   test('declares the repository marketplace catalog', async () => {

@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning 2.0.0](https://semver.org/spec/
 
 ## Unreleased
 
+- 保留各平台 MCP 配置文件作为空占位符，不再内置 CodeGraph。
+
 ## 0.0.29 - 2026-12-03
 
 - 新增 Magpie 插件支持：可通过仓库的 `magpie-plugin` topic 发现插件，并从 GitHub 安装。TypeScript 中间件支持按模型和代理筛选，默认不注入指令。

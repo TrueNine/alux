@@ -155,15 +155,11 @@ describe('ZCode plugin', () => {
     expect(configuration.hooks.PostToolUse).toBeUndefined();
   });
 
-  test('provides the shared CodeGraph MCP server', async () => {
+  test('ships an empty MCP placeholder', async () => {
     const manifest = JSON.parse(await readFile(manifestPath, 'utf8')) as ZCodePluginManifest;
     const configuration = JSON.parse(await readFile(resolve(repositoryRoot, manifest.mcpServers), 'utf8')) as {
       mcpServers?: Record<string, { type?: string; command?: string; args?: string[] }>;
     };
-    expect(configuration.mcpServers?.codegraph).toMatchObject({
-      type: 'stdio',
-      command: 'codegraph',
-      args: ['serve', '--mcp'],
-    });
+    expect(configuration.mcpServers).toEqual({});
   });
 });

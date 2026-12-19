@@ -257,7 +257,7 @@ For Qoder IDE, open **Settings → Plugins**, choose **Import** under **Custom**
 
 ### Kimi Code
 
-Kimi Code reads the repository guidance from `AGENTS.md` natively. The plugin manifest is packaged under `.kimi-plugin/plugin.json` (Kimi also accepts a root `kimi.plugin.json`, which wins when both exist; this repository ships only the directory form); it loads the skills under `skills/kimi-skills/`. Kimi Code plugin manifests wire hook rules and MCP servers inline rather than through referenced files, so the manifest embeds the shared session-start hook from `hooks/hooks.kimi.json` and the CodeGraph server from `mcps/.mcp.kimi.json` directly; contract tests keep the embedded copies synchronized with the canonical files.
+Kimi Code reads the repository guidance from `AGENTS.md` natively. The plugin manifest is packaged under `.kimi-plugin/plugin.json` (Kimi also accepts a root `kimi.plugin.json`, which wins when both exist; this repository ships only the directory form); it loads the skills under `skills/kimi-skills/`. Kimi Code plugin manifests wire hook rules and MCP servers inline rather than through referenced files, so the manifest embeds the shared session-start hook from `hooks/hooks.kimi.json` and the empty MCP placeholder from `mcps/.mcp.kimi.json` directly; contract tests keep the embedded copies synchronized with the canonical files.
 
 <details>
 
@@ -272,7 +272,7 @@ kimi
 /plugins reload
 ```
 
-The installed plugin already carries `skills/kimi-skills/`, the session-start hook, and the CodeGraph MCP server. A checkout is only for developing the plugin itself (`/plugins install /path/to/alux`).
+The installed plugin already carries `skills/kimi-skills/`, the session-start hook, and an empty MCP placeholder. A checkout is only for developing the plugin itself (`/plugins install /path/to/alux`).
 
 The repository also ships a custom marketplace catalog at `.kimi-plugin/marketplace.json` (`version: "2"` catalog, `alux` entry). Browsing it needs a checkout, because Kimi resolves a relative `source` against the catalog file: the entry's `source` is `..`, which is the repository root that contains `.kimi-plugin/plugin.json`.
 
@@ -295,13 +295,13 @@ pi install .
 
 For a project-local install, run `pi install /path/to/alux -l` from the target project and approve that project's Pi configuration when prompted. Pi loads the package from the checkout, so keep it at the registered path. To install directly from GitHub, run `pi install git:github.com/TrueNine/alux`.
 
-The package exposes the canonical skills in `skills/shared/` as `/skill:alux-*` commands. Pi loads the target project's `AGENTS.md` natively. The extension adds shared rule guidance with each rule's path scope and registers CodeGraph with Pi's built-in MCP, visible in `/mcp`. An existing `mcp.json` entry for CodeGraph takes precedence.
+The package exposes the canonical skills in `skills/shared/` as `/skill:alux-*` commands. Pi loads the target project's `AGENTS.md` natively. The extension adds shared rule guidance with each rule's path scope. Its MCP catalog is an empty placeholder, so nothing is registered until a server is added.
 
 Pi's model-invoked Bash and PowerShell tools use Alux's command preprocessing and successful-output compaction. On Windows, add `--tools +powershell` if PowerShell is outside your active tool set. Each command executes once. Pi retains full structured results for programmatic callers, and failed or already-truncated output stays available in its original form. Install `rtk` for command optimization, `codegraph` for MCP, and Bun for skills that run bundled scripts.
 
 ## MCP servers
 
-Every Alux plugin ships the CodeGraph MCP server, which runs `codegraph serve --mcp` and indexes the current workspace. Platform catalogs live under `mcps/` (`.mcp.claude.json`, `.mcp.codex.json`, `.mcp.zcode.json`, `.mcp.grok.json`, `.mcp.codebuddy.json`, `.mcp.copilot.json`, `.mcp.qoder.json`, and `.mcp.kimi.json`); OpenCode's `.mcp.opencode.json` ships empty, so no MCP server is registered there. The Cursor plugin auto-discovers the root `mcp.json`. The Kimi Code plugin embeds its catalog copy directly in the manifest, as Kimi Code plugin manifests declare `mcpServers` inline. The Cline plugin declares the `mcp` capability and registers the same server programmatically through `api.registerMcpServer` during setup, staying fail-open on hosts without MCP registration support. Install CodeGraph and ensure `codegraph` is on `PATH` before enabling the plugin.
+Every Alux plugin keeps an empty MCP placeholder so a server can be added later. Platform catalogs live under `mcps/` (`.mcp.claude.json`, `.mcp.codex.json`, `.mcp.zcode.json`, `.mcp.grok.json`, `.mcp.codebuddy.json`, `.mcp.copilot.json`, `.mcp.qoder.json`, `.mcp.kimi.json`, and `.mcp.opencode.json`), and Cursor auto-discovers the root `mcp.json`. Kimi Code embeds the same empty catalog inline. Cline keeps the `mcp` capability without registering a server.
 
 ## RTK hooks
 

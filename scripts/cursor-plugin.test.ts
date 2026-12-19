@@ -49,17 +49,13 @@ describe('Cursor plugin', () => {
     expect((await stat(resolve(repositoryRoot, manifest.rules))).isDirectory()).toBe(true);
   });
 
-  test('provides the shared CodeGraph MCP server', async () => {
+  test('ships an empty MCP placeholder', async () => {
     const configuration = JSON.parse(await readFile(resolve(repositoryRoot, 'mcp.json'), 'utf8')) as {
       $schema?: string;
       mcpServers?: Record<string, { type?: string; command?: string; args?: string[] }>;
     };
     expect(configuration.$schema).toBe('https://agent-plugins.org/schemas/1.0.0/mcp.schema.json');
-    expect(configuration.mcpServers?.codegraph).toMatchObject({
-      type: 'stdio',
-      command: 'codegraph',
-      args: ['serve', '--mcp'],
-    });
+    expect(configuration.mcpServers).toEqual({});
   });
 
   test('declares the single-plugin Marketplace catalog', async () => {

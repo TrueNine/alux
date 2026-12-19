@@ -104,10 +104,7 @@ describe('Kimi Code plugin', () => {
     const canonical = JSON.parse(await readFile(resolve(repositoryRoot, 'mcps', '.mcp.kimi.json'), 'utf8')) as KimiPluginManifest;
 
     expect(manifest.mcpServers).toEqual(canonical.mcpServers);
-    expect(manifest.mcpServers?.codegraph).toMatchObject({
-      command: 'codegraph',
-      args: ['serve', '--mcp'],
-    });
+    expect(manifest.mcpServers).toEqual({});
   });
 
   test('provides valid required frontmatter for every declared skill', async () => {

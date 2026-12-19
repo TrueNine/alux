@@ -1,7 +1,6 @@
 import type { ExtensionAPI } from '@earendil-works/pi-coding-agent';
 import { afterEach, describe, expect, test, vi } from 'vitest';
 import { resolveOptimizedCommand } from '../hooks/shared/rtk.ts';
-import mcp from '../mcp.json';
 import manifest from '../package.json';
 import alux from './index.ts';
 
@@ -29,11 +28,10 @@ afterEach(() => {
 });
 
 describe('Alux Pi package', () => {
-  test('ships one extension and the canonical skills, and registers CodeGraph', () => {
+  test('ships one extension and the canonical skills without registering empty MCP placeholders', () => {
     expect(manifest.pi).toEqual({ extensions: ['./.pi-plugin/index.ts'], skills: ['./skills/shared'] });
     const { registerMcpServer } = loadExtension();
-    const { command, args } = mcp.mcpServers.codegraph;
-    expect(registerMcpServer).toHaveBeenCalledExactlyOnceWith('codegraph', { command, args });
+    expect(registerMcpServer).not.toHaveBeenCalled();
   });
 
   test('adds path-scoped rule references to Pi’s existing system prompt', () => {
